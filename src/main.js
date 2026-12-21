@@ -1,25 +1,23 @@
 import "./styles.css";
 import { startTheme } from "./theme.js";
 import { startHours } from "./hours.js";
-import { startMenu } from "./menu-scroll.js";
+import { startCatering } from "./catering.js";
+import { startSteam } from "./steam.js";
 
 startTheme();
+startHours();
+startCatering();
+startSteam();
 
-function hasWebGL() {
-  try { return Boolean(document.createElement("canvas").getContext("webgl2")); } catch { return false; }
+// Menu lines and catering pictures appear once, as they come into view
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    seen.unobserve(e.target);
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".menu ul, .trays").forEach((el) => {
+    el.classList.add("waiting");
+    seen.observe(el);
+  });
 }
-
-let truck, food;
-if (hasWebGL()) {
-  try {
-    const { startTruck } = await import("./truck.js");
-    truck = startTruck();
-    document.documentElement.classList.add("gl");
-    const { startFood } = await import("./food-stage.js");
-    food = startFood();
-  } catch (error) {
-    console.error("3D scenes unavailable, showing the flat version", error);
-  }
-}
-if (food) startMenu(food);
-startHours((open) => truck?.setOpen(open));

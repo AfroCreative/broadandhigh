@@ -14,8 +14,7 @@ function columbusNow() {
 
 const clock = (m) => `${m / 60 > 12 ? m / 60 - 12 : m / 60} ${m < 720 ? "am" : "pm"}`;
 
-let wasOpen;
-function update(onOpenChange) {
+function update() {
   const { day, minutes } = columbusNow();
   const today = HOURS[day];
   const open = Boolean(today && minutes >= today[0] && minutes < today[1]);
@@ -34,8 +33,7 @@ function update(onOpenChange) {
 
   const status = document.getElementById("status");
   if (status.textContent !== text) status.textContent = text;
-  document.getElementById("truck").classList.toggle("open", open);
-  if (open !== wasOpen) onOpenChange((wasOpen = open));
+  status.classList.toggle("open", open);
   document.querySelectorAll("[data-day]").forEach((row) =>
     row.classList.toggle("today", Number(row.dataset.day) === day));
   const table = document.getElementById("week");
@@ -43,7 +41,7 @@ function update(onOpenChange) {
   table.classList.toggle("daytime", minutes >= 540 && minutes <= 1020);
 }
 
-export function startHours(onOpenChange) {
-  update(onOpenChange);
-  setInterval(() => update(onOpenChange), 60000);
+export function startHours() {
+  update();
+  setInterval(update, 60000);
 }
