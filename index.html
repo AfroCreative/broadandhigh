@@ -14,7 +14,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+<script>
+  document.documentElement.classList.add("js");
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  })();
+</script>
+<link rel="stylesheet" href="/src/styles.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,13 +46,22 @@
     <a href="#menu">Menu</a>
     <a href="#hours">Hours</a>
     <a href="#find">Find us</a>
-    <a class="tel" href="tel:+16149053809">614-905-3809</a>
+    <a class="tel" href="tel:+16149053809"><span>614-905-3809</span></a>
+    <button id="theme" type="button" aria-label="Switch to dark mode">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <mask id="bite"><path fill="#fff" d="M0 0h32v32H0z"/><circle class="bite" cx="34" cy="2" r="8"/></mask>
+        <circle class="disc" cx="16" cy="16" r="7" mask="url(#bite)"/>
+        <path class="rays" d="M16 2v4M16 26v4M2 16h4M26 16h4M6.1 6.1l2.8 2.8M23.1 23.1l2.8 2.8M25.9 6.1l-2.8 2.8M8.9 23.1l-2.8 2.8"/>
+      </svg>
+    </button>
   </nav>
 
   <h1 class="sr">Broad &amp; High Food Truck</h1>
   <svg class="broad" viewBox="0 0 10933 1380" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1364H1276Q1638 1364 1765 1268Q1892 1172 1892 994Q1892 820 1754 750Q1616 680 1492 674Q1618 668 1720 586Q1822 504 1822 348Q1822 184 1689 99Q1556 14 1188 14H0ZM566 1002V831H1170Q1276 831 1301 850Q1326 868 1326 914Q1326 960 1301 981Q1276 1002 1170 1002ZM566 537V376H1112Q1194 376 1221 395Q1248 414 1248 452Q1248 492 1222 514Q1196 537 1110 537ZM2194 1364H2760V938H3408Q3700 938 3874 828Q4048 718 4048 476Q4048 232 3884 123Q3720 14 3448 14H2194ZM3461 1364H4101L3465 732H2889ZM2760 598V376H3286Q3388 376 3435 402Q3482 428 3482 488Q3482 546 3436 572Q3390 598 3286 598ZM5327 1380Q5791 1380 6083 1204Q6375 1028 6375 690Q6375 350 6083 175Q5791 0 5327 0Q4863 0 4572 174Q4281 348 4281 690Q4281 1028 4573 1204Q4865 1380 5327 1380ZM5327 1018Q5113 1018 4980 935Q4847 852 4847 690Q4847 526 4980 444Q5113 362 5327 362Q5543 362 5676 444Q5809 526 5809 690Q5809 852 5676 935Q5543 1018 5327 1018ZM6560 1364H7150L7282 1100H8036L8166 1364H8756L8028 12H7290ZM7429 758 7659 292H7661L7891 758ZM8991 1364H10121Q10483 1364 10708 1203Q10933 1042 10933 688Q10933 334 10709 174Q10485 14 10121 14H8991ZM9557 1002V376H9991Q10181 376 10274 447Q10367 518 10367 688Q10367 858 10274 930Q10181 1002 9991 1002Z"/></svg>
 
   <div class="corner">
+    <canvas id="truck-canvas" aria-hidden="true"></canvas>
+    <div id="truck-cell"></div>
     <div class="pitch">
       <p class="lead">Fresh, filling lunch from the food truck on the corner, downtown Columbus.</p>
       <p class="status" id="status" aria-live="polite">Open weekdays for lunch</p>
@@ -92,30 +108,48 @@
 </header>
 
 <main>
-  <section class="menu" id="menu">
-    <h2>What we make</h2>
-    <dl>
-      <div><dt>Quesadillas</dt><dd>Beef</dd><dd>Chicken</dd></div>
-      <div><dt>Wraps</dt><dd>Buffalo chicken</dd><dd>Caesar</dd></div>
-      <div><dt>Rice bowls</dt><dd>Protein power bowl</dd></div>
-      <div><dt>Sambusa</dt><dd>Ask us about fillings</dd></div>
-    </dl>
-    <p class="note">Call <a href="tel:+16149053809">614-905-3809</a> to check what’s on today, or see delivery items and prices <a href="https://www.doordash.com/store/broad-and-high-columbus-35724985/">on DoorDash</a>.</p>
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="pin">
+      <canvas id="food-canvas" aria-hidden="true"></canvas>
+      <div id="food-cell"></div>
+      <div class="card">
+        <h2 id="menu-title">What we make</h2>
+        <ul>
+          <li class="dish">
+            <h3><button type="button">Quesadillas</button></h3>
+            <div class="kinds"><p>Beef or chicken</p></div>
+          </li>
+          <li class="dish">
+            <h3><button type="button">Wraps</button></h3>
+            <div class="kinds"><p>Buffalo chicken or Caesar</p></div>
+          </li>
+          <li class="dish">
+            <h3><button type="button">Rice bowls</button></h3>
+            <div class="kinds"><p>Protein power bowl</p></div>
+          </li>
+          <li class="dish">
+            <h3><button type="button">Sambusa</button></h3>
+            <div class="kinds"><p>Ask us about fillings</p></div>
+          </li>
+        </ul>
+        <p class="note">Call <a href="tel:+16149053809">614-905-3809</a> to check what’s on today, or see delivery items and prices <a href="https://www.doordash.com/store/broad-and-high-columbus-35724985/">on DoorDash</a>. Pictures are illustrations.</p>
+      </div>
+    </div>
   </section>
 
   <div class="visit">
     <section id="hours">
       <h2>Hours</h2>
-      <table>
+      <table id="week">
         <caption class="sr">Weekly opening hours</caption>
         <tbody>
-          <tr data-day="1"><th scope="row">Monday</th><td>9 am to 5 pm</td></tr>
-          <tr data-day="2"><th scope="row">Tuesday</th><td>10 am to 3 pm</td></tr>
-          <tr data-day="3"><th scope="row">Wednesday</th><td>10 am to 3 pm</td></tr>
-          <tr data-day="4"><th scope="row">Thursday</th><td>10 am to 3 pm</td></tr>
-          <tr data-day="5"><th scope="row">Friday</th><td>10 am to 3 pm</td></tr>
-          <tr data-day="6"><th scope="row">Saturday</th><td>Closed</td></tr>
-          <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+          <tr data-day="1"><th scope="row">Monday</th><td class="span" aria-hidden="true"><i style="--from:9;--to:17"></i></td><td>9 am to 5 pm</td></tr>
+          <tr data-day="2"><th scope="row">Tuesday</th><td class="span" aria-hidden="true"><i style="--from:10;--to:15"></i></td><td>10 am to 3 pm</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td class="span" aria-hidden="true"><i style="--from:10;--to:15"></i></td><td>10 am to 3 pm</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td class="span" aria-hidden="true"><i style="--from:10;--to:15"></i></td><td>10 am to 3 pm</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td class="span" aria-hidden="true"><i style="--from:10;--to:15"></i></td><td>10 am to 3 pm</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td class="span" aria-hidden="true"></td><td>Closed</td></tr>
+          <tr data-day="0"><th scope="row">Sunday</th><td class="span" aria-hidden="true"></td><td>Closed</td></tr>
         </tbody>
       </table>
       <p>Hours may differ around holidays. Call before you head over.</p>
@@ -139,6 +173,6 @@
   <p>Broad &amp; High Food Truck, LLC</p>
   <p><a href="tel:+16149053809">614-905-3809</a></p>
 </footer>
-<script src="/hours.js"></script>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

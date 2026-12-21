@@ -1,0 +1,161 @@
+@font-face{font-family:"Anybody";src:url(/fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --sign:#006a43;      /* street-sign green by day, dusk indigo by night */
+  --reflect:#ffffff;   /* sign lettering */
+  --turmeric:#ffb81c;
+  --ink:#06281c;
+  --text:#06281c;
+  --visit:#ffffff;
+  --bar:#006a43;
+  --rule:rgb(6 40 28/.25);
+  --foot:#06281c;
+  --dish-0:#ffb81c; --dish-1:#ff8a5c; --dish-2:#8ed6a3; --dish-3:#f9b9cf;
+  --gutter:clamp(1.25rem,4vw,4rem);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --sign:#17143a;
+  --text:#f4f0ff;
+  --visit:#221d52;
+  --bar:#ffb81c;
+  --rule:rgb(244 240 255/.25);
+  --foot:#100e2b;
+  --dish-0:#4b2a63; --dish-1:#5c2140; --dish-2:#12465a; --dish-3:#2d2f7a;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--text);background:var(--visit)}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{color:#06281c;position:absolute;left:1rem;top:-5rem;background:#fff;padding:.75rem 1rem;z-index:2}
+.skip:focus{top:1rem}
+h2{font:800 clamp(2rem,5vw,3.5rem)/1 "Anybody",sans-serif;font-stretch:150%;letter-spacing:-.02em}
+
+/* Hero: "Broad" runs wide, "High" stands tall, the truck parks between them */
+.hero{background:var(--sign);color:var(--reflect);padding:0 var(--gutter);overflow:hidden}
+nav{display:flex;gap:clamp(1rem,3vw,2.25rem);padding:.75rem 0}
+nav a{padding:.6rem 0;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+nav .tel{margin-left:auto}
+.broad,.high,.truck{display:block}
+.broad{width:100%;height:clamp(5.5rem,20vw,17.5rem);fill:currentColor}
+.high{grid-area:high;width:100%;height:100%;fill:currentColor}
+.corner{display:grid;margin-top:clamp(.75rem,1.6vw,1.5rem);gap:0 clamp(1rem,3vw,3rem);
+  grid-template:"pitch truck high" clamp(21rem,33vw,30rem) / minmax(17rem,1fr) minmax(0,1.35fr) minmax(0,.95fr)}
+.and{grid-area:truck;justify-self:end;align-self:start;display:block;height:26%;width:auto;fill:currentColor}
+.pitch{grid-area:pitch;align-self:center}
+.truck{grid-area:truck;align-self:end;width:100%;height:auto}
+.lead{font-size:clamp(1.25rem,1.9vw,1.625rem);line-height:1.3;font-weight:500;text-wrap:balance;max-width:24ch}
+.status{margin-top:1rem;font-weight:700;color:var(--turmeric)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.85rem 1.25rem;background:var(--turmeric);color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--turmeric)}
+.btn:hover{background:#fff;border-color:#fff}
+.btn.line{background:none;color:#fff;border-color:#fff}
+.btn.line:hover{background:#fff;color:var(--ink)}
+
+.corner{position:relative;padding-bottom:clamp(1rem,2.5vw,2.25rem)}
+.corner>*{position:relative}
+#truck-canvas{position:absolute;inset:calc(-1*clamp(3rem,8vw,7rem)) calc(-1*var(--gutter)) 0;width:calc(100% + 2*var(--gutter));height:calc(100% + clamp(3rem,8vw,7rem));display:none;pointer-events:none}
+#truck-cell{grid-area:truck;display:none;align-self:end;width:100%;aspect-ratio:5.9/3.5;cursor:pointer}
+.gl #truck-canvas,.gl #truck-cell{display:block}
+.gl .truck{display:none}
+.hero,.visit,footer{transition:background-color .4s}
+
+/* On load, "Broad" stretches wide and "High" shoots up */
+@media (prefers-reduced-motion:no-preference){
+  .broad{animation:widen .9s cubic-bezier(.2,.9,.2,1) both;transform-origin:left}
+  .high{animation:rise .9s .25s cubic-bezier(.2,.9,.2,1) both;transform-origin:top}
+}
+@keyframes widen{from{transform:scaleX(.12)}}
+@keyframes rise{from{transform:scaleY(0)}}
+
+#theme{all:unset;box-sizing:border-box;cursor:pointer;width:2.75rem;height:2.75rem;padding:.5rem;align-self:center}
+#theme:focus-visible{outline:3px solid currentColor}
+#theme svg{display:block;width:100%;height:100%}
+.disc{fill:currentColor;transform-origin:center;transition:transform .5s}
+.bite{transition:transform .5s}
+.rays{stroke:currentColor;stroke-width:2.5;stroke-linecap:round;transform-origin:center;transition:transform .5s,opacity .3s}
+[data-theme=dark] .disc{transform:scale(1.6)}
+[data-theme=dark] .bite{transform:translate(-14px,10px)}
+[data-theme=dark] .rays{transform:rotate(60deg) scale(.4);opacity:0}
+html:not(.js) #theme{display:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* The truck's shutter follows the posted hours */
+.shutter{transform-box:fill-box;transform-origin:top;transition:transform .7s ease-in-out}
+.awning{transform-box:fill-box;transform-origin:top;transform:scaleY(.3);transition:transform .7s ease-in-out}
+.truck.open .shutter{transform:scaleY(0)}
+.truck.open .awning{transform:none}
+
+/* Menu: the section stays put while scrolling moves through the dishes */
+.menu{position:relative;background:var(--dish-0);transition:background-color .6s}
+.menu[data-dish="1"]{background:var(--dish-1)}
+.menu[data-dish="2"]{background:var(--dish-2)}
+.menu[data-dish="3"]{background:var(--dish-3)}
+.menu.pinned{height:420svh}
+.pin{position:relative;display:grid;grid-template:"card food" 1fr / minmax(20rem,5fr) 7fr;gap:0 2rem;padding:clamp(2rem,6vh,4.5rem) var(--gutter);overflow:hidden}
+.live .pin{min-height:max(100svh,34rem)}
+.pinned .pin{position:sticky;top:0;height:100svh;min-height:0}
+#food-canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+#food-cell{grid-area:food;min-height:0}
+.live #food-canvas{display:block}
+.menu:not(.live) .pin{grid-template:"card" auto / 1fr}
+.menu:not(.live) #food-cell{display:none}
+.card{grid-area:card;position:relative;align-self:center}
+.menu ul{list-style:none;padding:0;margin:clamp(1.25rem,4vh,2.75rem) 0}
+.dish h3{font:inherit}
+.dish button{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:.12em 0;
+  font:800 clamp(2.5rem,min(6vw,10.5vh),5.75rem)/.95 "Anybody",sans-serif;font-stretch:60%;
+  transition:font-stretch .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.dish button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.live .dish button{opacity:.62}
+.live .dish button:hover{opacity:.85}
+.live .dish.active button{opacity:1;font-stretch:92%}
+.kinds{display:grid;grid-template-rows:1fr}
+.kinds p{overflow:hidden;font-size:clamp(1.125rem,1.8vw,1.5rem);font-weight:600}
+.live .kinds{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
+.live .active .kinds{grid-template-rows:1fr;visibility:visible}
+.live .active .kinds p{padding-bottom:.6rem}
+.note{max-width:46ch;font-size:1rem}
+
+.visit{background:var(--visit);display:grid;grid-template-columns:1fr 1fr;gap:4rem clamp(2rem,8vw,8rem);padding:clamp(4rem,8vw,7rem) var(--gutter)}
+table{width:100%;border-collapse:collapse;margin:2rem 0 1.25rem;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem 0;text-align:left;font-weight:500}
+td{text-align:right}
+tr{border-bottom:1px solid var(--rule)}
+th,td:last-child{white-space:nowrap}
+/* Open hours drawn on a 9 am to 5 pm scale, with a line for the time now */
+.span{position:relative;width:100%;padding:0 1.25rem}
+.span i{position:relative;display:block;height:.75rem;background:var(--bar);opacity:.35;
+  margin-left:calc((var(--from) - 9)/8*100%);margin-right:calc((17 - var(--to))/8*100%);transform-origin:left}
+.today .span i{opacity:1}
+.daytime .today .span::after{content:"";position:absolute;top:.35rem;bottom:.35rem;width:3px;background:#d6402b;
+  left:calc(1.25rem + (100% - 2.5rem)*(var(--now) - 9)/8)}
+tr.today th,tr.today td{font-weight:700}
+tr.today th::after{content:" (today)"}
+address{font:700 clamp(1.5rem,3vw,2.5rem)/1.15 "Anybody",sans-serif;font-stretch:80%;margin:2rem 0 1.25rem}
+#find p{max-width:38ch}
+#find ul{list-style:none;padding:0;margin-top:1.25rem}
+#find li a{display:inline-block;padding:.6rem 0;font-weight:700}
+
+footer{background:var(--foot);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:2rem var(--gutter)}
+
+@media (max-width:52rem){
+  .corner{grid-template:"truck high" clamp(15rem,62vw,26rem) "pitch pitch" auto / minmax(0,1.75fr) minmax(0,1fr)}
+  .pitch{padding:1.75rem 0 2.5rem}
+  .lead{max-width:30ch}
+  .visit{grid-template-columns:1fr}
+  .pin{grid-template:"food" minmax(0,1fr) "card" auto / 1fr;padding:1rem var(--gutter) 1.5rem}
+  .menu .note{font-size:.9375rem}
+  .menu ul{margin:.75rem 0}
+  .dish button{font-size:clamp(2rem,min(10vw,5.6vh),3.5rem)}
+  #menu-title{font-size:1.5rem}
+}
+@media (max-width:52rem){.and{height:22%}}
+@media (max-width:34rem){.span{padding:0;width:auto}.span i,.span::after{display:none!important}}
+@media (max-width:26rem){nav{justify-content:space-between;gap:.75rem;font-size:1rem}nav .tel{margin:0}nav .tel span{font-size:0}nav .tel span::before{content:"Call";font-size:1rem}.actions .btn{flex:1 1 100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shutter,.awning{transition:none}}

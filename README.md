@@ -1,12 +1,13 @@
 # Broad & High Food Truck
 
-Static website: plain HTML, CSS and a small script. There is no build step.
+Website built with Vite and three.js. Run `npm install`, then `npm run dev`. Vercel deploys every push to `main`.
 
 - `index.html`: all page content, including the menu, address and hours table
-- `styles.css`: design
-- `hours.js`: the open/closed status and the truck's shutter
-- `fonts/`: Anybody and Instrument Sans (SIL Open Font License)
+- `src/styles.css`: design, with light and dark colors at the top
+- `src/truck.js`: the 3D truck in the header
+- `src/food.js`: the 3D dishes; `src/food-stage.js` and `src/menu-scroll.js`: how they animate
+- `src/hours.js`: open/closed status
+- `public/fonts/`: Anybody and Instrument Sans (SIL Open Font License)
 
-Preview locally with `python3 -m http.server`, then open http://localhost:8000.
-
-If the hours change, update them in three places: the table and the JSON-LD block in `index.html`, and `HOURS` in `hours.js`.
+If the hours change, update the table and JSON-LD block in `index.html`, and `HOURS` in `src/hours.js`.
+Without WebGL the page falls back to a flat truck and a plain menu list. With reduced motion switched on, nothing animates.
