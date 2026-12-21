@@ -1,5 +1,5 @@
 // The request goes out as a text message from the visitor's own phone, so nothing is stored here.
-const TRUCK = "+16149053809";
+const TRUCK = "+16145981723"; // catering line
 
 export function startCatering() {
   const form = document.getElementById("request");
@@ -8,6 +8,7 @@ export function startCatering() {
   const dishes = [...form.querySelectorAll('[name="dish"]')];
   const today = () => {
     const d = new Date();
+    d.setDate(d.getDate() + 1);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   };
   form.date.min = today();
@@ -45,7 +46,7 @@ export function startCatering() {
     const date = new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
     const lines = [
       "Hi, I'd like to request catering.",
-      `Dishes: ${dishes.filter((x) => x.checked).map((x) => x.value).join(", ")}`,
+      `Packages: ${dishes.filter((x) => x.checked).map((x) => x.value).join(", ")}`,
       `Date: ${date}`,
       `Guests: ${Number(field("guests").value)}`,
     ];

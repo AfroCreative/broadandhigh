@@ -88,15 +88,24 @@ html:not(.js) #theme,html:not(.js) #request{display:none}
 .menu li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 2rem;padding:clamp(1.1rem,2.2vw,1.9rem) 0;overflow:hidden}
 .menu li::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--rule);transform-origin:left}
 .menu li:last-child{border-bottom:1px solid var(--rule)}
-.menu h3{font-size:clamp(2.25rem,4.6vw,4rem);line-height:1.1;letter-spacing:-.01em}
+.menu h3{font-size:clamp(1.875rem,3.2vw,3rem);line-height:1.1;letter-spacing:-.01em}
 .menu li p{font-size:1.125rem}
 .waiting>li::before{transform:scaleX(0);transition:transform calc(var(--beat)*2) var(--ease)}
 .waiting>li>*{opacity:0;transform:translateY(1rem);transition:opacity var(--beat) var(--ease),transform calc(var(--beat)*1) var(--ease)}
 .waiting.in>li::before{transform:none}
+.waiting>.pkg{opacity:0;transform:translateY(1rem);transition:opacity var(--beat) var(--ease),transform var(--beat) var(--ease),border-color .3s}
+.waiting.in>.pkg{opacity:1;transform:none}
 .waiting.in>li>*{opacity:1;transform:none}
 .waiting>:nth-child(2),.waiting>:nth-child(2)>*,.waiting>:nth-child(2)::before{transition-delay:.12s}
 .waiting>:nth-child(3),.waiting>:nth-child(3)>*,.waiting>:nth-child(3)::before{transition-delay:.24s}
 .waiting>:nth-child(4),.waiting>:nth-child(4)>*,.waiting>:nth-child(4)::before{transition-delay:.36s}
+
+.lists{min-width:0}
+.menu li{align-items:baseline}
+.menu .price{font-family:"Bodoni Moda",serif;font-size:clamp(1.5rem,2.4vw,2rem)}
+.menu .desc{flex-basis:100%;max-width:52ch;font-size:1.0625rem;opacity:.85}
+.menu h3.group{font-size:clamp(1.5rem,2.6vw,2.25rem);margin:clamp(2.5rem,5vw,4rem) 0 .5rem}
+.drinks{margin-top:1.5rem;font-size:1rem}
 
 /* Catering */
 .catering{background:var(--room);color:var(--linen);padding:clamp(4.5rem,11vw,9.5rem) var(--gutter);scroll-margin-top:0}
@@ -104,6 +113,18 @@ html:not(.js) #theme,html:not(.js) #request{display:none}
 fieldset{border:0;padding:0;min-width:0}
 legend{padding:0;margin-bottom:1.5rem;font-size:1.5rem}
 .trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
+.pkg{position:relative;display:grid;grid-template-columns:1fr auto;align-content:start;gap:.75rem 1rem;padding:clamp(1.25rem,2.4vw,2rem);border:1px solid rgb(241 243 236/.35);cursor:pointer;transition:border-color .3s var(--ease)}
+.pkg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pkg:has(input:checked){border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass)}
+.pkg:has(input:focus-visible){outline:3px solid var(--linen);outline-offset:3px}
+.pkg-name{font-family:"Bodoni Moda",serif;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.15}
+.pkg .pick{margin-top:.2rem}
+.pkg input:checked~.pick{background:var(--brass);border-color:var(--brass)}
+.pkg input:checked~.pick::after{opacity:1}
+.pkg-price{grid-column:1/-1;font-family:"Bodoni Moda",serif;font-size:clamp(2rem,3.4vw,3rem);line-height:1;color:var(--brass)}
+.pkg-price::after{content:" per person";font:400 1rem "Instrument Sans",sans-serif;color:var(--linen)}
+.incl{grid-column:1/-1;list-style:none;padding:0;border-top:1px solid rgb(241 243 236/.25)}
+.incl li{padding:.5rem 0;border-bottom:1px solid rgb(241 243 236/.15)}
 .tray{position:relative;display:grid;align-content:start;grid-template-columns:1fr auto;align-items:center;gap:0 1rem;cursor:pointer}
 .tray input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer}
 .photo{grid-column:1/-1;display:block;aspect-ratio:1;overflow:hidden;outline:1px solid transparent;outline-offset:.5rem;transition:outline-color .3s var(--ease)}

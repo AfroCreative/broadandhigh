@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Broad &amp; High Food Truck | Lunch and catering in downtown Columbus, Ohio</title>
-<meta name="description" content="Weekday lunch at 23 N High St in downtown Columbus, and catering by request: lasagna, pasta al forno and tiramisu.">
+<meta name="description" content="Ethiopian and Eritrean flavors from a family-owned food truck at 23 N High St, downtown Columbus. Weekday lunch, online ordering and corporate catering packages.">
 <meta name="theme-color" content="#04251b">
 <link rel="canonical" href="https://broadandhigh.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Broad &amp; High Food Truck">
-<meta property="og:description" content="Weekday lunch at 23 N High St in downtown Columbus, and catering by request: lasagna, pasta al forno and tiramisu.">
+<meta property="og:description" content="Ethiopian and Eritrean flavors from a family-owned food truck at 23 N High St, downtown Columbus. Weekday lunch, online ordering and corporate catering packages.">
 <meta property="og:image" content="https://broadandhigh.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -29,6 +29,8 @@
   "name": "Broad & High Food Truck",
   "legalName": "Broad & High Food Truck, LLC",
   "telephone": "+1-614-905-3809",
+  "servesCuisine": ["Ethiopian", "Eritrean"],
+  "url": "https://broadandhigh.vercel.app/",
   "address": {"@type": "PostalAddress", "streetAddress": "23 N High St", "addressLocality": "Columbus", "addressRegion": "OH", "postalCode": "43215", "addressCountry": "US"},
   "geo": {"@type": "GeoCoordinates", "latitude": 39.9627549, "longitude": -83.0009639},
   "openingHoursSpecification": [
@@ -60,11 +62,11 @@
 
   <h1>Broad <span><i>&amp;</i> High</span><b class="sr"> Food Truck</b></h1>
   <div class="intro">
-    <p class="lead">Weekday lunch from the truck at Broad and High. Lasagna, pasta al forno and tiramisu for your own table, by request.</p>
+    <p class="lead">Ethiopian and Eritrean flavors meet the world. A family-owned food truck serving weekday lunch at Broad and High, with catering for your office.</p>
     <p class="status" id="status" aria-live="polite">Open weekdays for lunch</p>
     <div class="actions">
       <a class="btn" href="#catering">Request catering</a>
-      <a class="btn line wide" href="https://www.google.com/maps/dir/?api=1&amp;destination=23%20N%20High%20St%2C%20Columbus%2C%20OH%2043215&amp;destination_place_id=ChIJR05EBBaPOIgRMMYccRTpjRk">Get directions</a>
+      <a class="btn line wide" href="https://broadandhighfoodtruck.square.site/s/order">Order online</a>
     </div>
   </div>
 </header>
@@ -73,45 +75,57 @@
   <section class="menu" id="menu">
     <div class="side">
       <h2>The menu</h2>
-      <p>Served weekdays from the window. Call <a href="tel:+16149053809">614-905-3809</a> to check what’s on today, or see delivery items and prices <a href="https://www.doordash.com/store/broad-and-high-columbus-35724985/">on DoorDash</a>.</p>
+      <p>Every dish is seasoned with Ethiopian and Eritrean spices. Order ahead for pickup <a href="https://broadandhighfoodtruck.square.site/s/order">online</a>, or call <a href="tel:+16149053809">614-905-3809</a>.</p>
     </div>
-    <ul>
-      <li><h3>Quesadillas</h3><p>Beef or chicken</p></li>
-      <li><h3>Wraps</h3><p>Buffalo chicken or Caesar</p></li>
-      <li><h3>Rice bowls</h3><p>Protein power bowl</p></li>
-      <li><h3>Sambusa</h3><p>Ask us about fillings</p></li>
-    </ul>
+    <div class="lists">
+      <ul>
+      <li><h3>Cheesy Chicken Quesadilla</h3><p class="price">$14</p><p class="desc">Grilled chicken in Ethiopian and Eritrean spices, mozzarella, romaine, cilantro, salsa and lime. Beef available.</p></li>
+      <li><h3>Buffalo Chicken Wrap</h3><p class="price">$15</p><p class="desc">Spiced grilled chicken, romaine, mozzarella, buffalo sauce and ranch.</p></li>
+      <li><h3>Caesar Wrap</h3><p class="price">$15</p><p class="desc">Spiced grilled chicken, romaine, spinach, shredded parmesan, croutons and Caesar dressing.</p></li>
+      <li><h3>Protein Power Rice Bowl</h3><p class="price">$15</p><p class="desc">Spiced grilled chicken over basmati rice with roasted peppers and onions, salsa and seasoned romaine.</p></li>
+      <li><h3>Lentil Sambusa</h3><p class="price">$4</p><p class="desc">Flaky fried pastry filled with lentils, onions, garlic and jalapeño in traditional spices.</p></li>
+      </ul>
+      <h3 class="group">Weekly specials</h3>
+      <ul>
+      <li><h3>Creamy Pasta</h3><p class="price">$18</p><p class="desc">Tuesdays. Penne in a rich cream sauce with parmesan and a side salad.</p></li>
+      <li><h3>Eritrean-Style Cheeseburger</h3><p class="price">$15</p><p class="desc">Wednesdays. Fresh beef on brioche with lettuce, tomato, grilled onions, cheese and house sauce, served with fries.</p></li>
+      </ul>
+      <p class="drinks">Drinks: Coke products $1.50, bottled water $1. Prices before tax.</p>
+    </div>
   </section>
 
   <section class="catering" id="catering">
     <div class="opening">
-      <h2>Catering, baked for your table</h2>
-      <p>Choose your dishes and tell us about the day. We’ll confirm the price and whether the date is free.</p>
+      <h2>Corporate lunch catering</h2>
+      <p>For office lunches, meetings, conferences and staff celebrations. We ask for at least 24 hours’ notice for orders under 25 people, and more for larger events. Prices are per person.</p>
     </div>
     <form id="request" novalidate>
       <fieldset>
-        <legend>Which dishes would you like?</legend>
+        <legend>Which packages would you like?</legend>
         <div class="trays">
-        <label class="tray">
-          <input type="checkbox" name="dish" value="Lasagna">
-          <span class="photo"><img src="/img/lasagna.webp" width="1100" height="1100" loading="lazy" alt="A square of layered lasagna with browned cheese and basil on a white plate"></span>
-          <span class="name">Lasagna</span>
+        <label class="pkg">
+          <input type="checkbox" name="dish" value="Executive Lunch">
+          <span class="pkg-name">The Executive Lunch</span>
           <span class="pick" aria-hidden="true"></span>
+          <span class="pkg-price">$16.50</span>
+          <ul class="incl"><li>Chicken quesadilla, Caesar wrap or buffalo chicken wrap</li><li>Lentil sambusa</li><li>Choice of sauce</li><li>Bottled water</li></ul>
         </label>
-        <label class="tray">
-          <input type="checkbox" name="dish" value="Pasta al forno">
-          <span class="photo"><img src="/img/forno.webp" width="1100" height="1100" loading="lazy" alt="Baked rigatoni in tomato sauce with melted cheese in a red dish"></span>
-          <span class="name">Pasta al forno</span>
+        <label class="pkg">
+          <input type="checkbox" name="dish" value="Corporate Classic, chicken">
+          <span class="pkg-name">The Corporate Classic, chicken</span>
           <span class="pick" aria-hidden="true"></span>
+          <span class="pkg-price">$19.50</span>
+          <ul class="incl"><li>Chicken power rice bowl</li><li>Lentil sambusa</li><li>Choice of sauce</li><li>Can soda or bottled water</li></ul>
         </label>
-        <label class="tray">
-          <input type="checkbox" name="dish" value="Tiramisu">
-          <span class="photo"><img src="/img/tiramisu.webp" width="1100" height="1100" loading="lazy" alt="A slice of tiramisu dusted with cocoa on a white plate"></span>
-          <span class="name">Tiramisu</span>
+        <label class="pkg">
+          <input type="checkbox" name="dish" value="Corporate Classic, beef">
+          <span class="pkg-name">The Corporate Classic, beef</span>
           <span class="pick" aria-hidden="true"></span>
+          <span class="pkg-price">$20.50</span>
+          <ul class="incl"><li>Beef power rice bowl</li><li>Lentil sambusa</li><li>Choice of sauce</li><li>Can soda or bottled water</li></ul>
         </label>
         </div>
-        <p class="error" id="dish-error" hidden>Choose at least one dish.</p>
+        <p class="error" id="dish-error" hidden>Choose at least one package.</p>
       </fieldset>
       <div class="fields">
         <div class="field"><label for="date">Date</label><input id="date" name="date" type="date" required><p class="error" hidden>Choose a date from today onward.</p></div>
@@ -119,10 +133,10 @@
         <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><p class="error" hidden>Enter your name.</p></div>
         <div class="field"><label for="phone">Your phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required><p class="error" hidden>Enter a phone number with at least 10 digits.</p></div>
         <div class="field full"><label for="place">Where is the event? <span>Optional</span></label><input id="place" name="place" autocomplete="street-address"></div>
-        <div class="field full"><label for="notes">Allergies, serving time or anything else <span>Optional</span></label><textarea id="notes" name="notes" rows="3"></textarea></div>
+        <div class="field full"><label for="notes">Entrée and sauce choices, allergies or serving time <span>Optional</span></label><textarea id="notes" name="notes" rows="3"></textarea></div>
       </div>
       <button class="btn" type="submit">Write my request</button>
-      <p class="fine">This writes a text message for you to send. Pictures are illustrations.</p>
+      <p class="fine">This writes a text message for you to send. You can also call our catering line, <a href="tel:+16145981723">614-598-1723</a>.</p>
     </form>
     <div class="ready" id="ready" tabindex="-1" hidden>
       <h3>Your request is ready to send</h3>
@@ -130,9 +144,9 @@
       <div class="actions">
         <a class="btn" id="text">Send as a text</a>
         <button class="btn line" type="button" id="copy">Copy message</button>
-        <a class="btn line" href="tel:+16149053809">Call instead</a>
+        <a class="btn line" href="tel:+16145981723">Call instead</a>
       </div>
-      <p class="fine">Nothing reaches us until you send it. Text 614-905-3809.</p>
+      <p class="fine">Nothing reaches us until you send it. Catering line: 614-598-1723.</p>
       <button class="link" type="button" id="edit">Change my request</button>
     </div>
   </section>
@@ -164,19 +178,21 @@
       <ul>
         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Broad%20%26%20High%20Food%20Truck%2C%2023%20N%20High%20St%2C%20Columbus%2C%20OH&amp;query_place_id=ChIJR05EBBaPOIgRMMYccRTpjRk">See the map and reviews on Google</a></li>
         <li><a href="tel:+16149053809">Call 614-905-3809</a></li>
+          <li><a href="tel:+16145981723">Catering: 614-598-1723</a></li>
+          <li><a href="https://www.tiktok.com/@broadandhighfoodtruck">TikTok</a></li>
       </ul>
     </section>
   </div>
 </main>
 
 <footer>
-  <p>Broad &amp; High Food Truck, LLC</p>
+  <p>Broad &amp; High Food Truck, LLC. Family owned and operated in Columbus.</p>
   <p><a href="tel:+16149053809">614-905-3809</a></p>
 </footer>
 <div class="bar" role="group" aria-label="Quick actions">
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=23%20N%20High%20St%2C%20Columbus%2C%20OH%2043215&amp;destination_place_id=ChIJR05EBBaPOIgRMMYccRTpjRk">Directions</a>
   <a href="tel:+16149053809">Call</a>
-  <a href="https://www.doordash.com/store/broad-and-high-columbus-35724985/">DoorDash</a>
+  <a href="https://broadandhighfoodtruck.square.site/s/order">Order</a>
 </div>
 <script type="module" src="/src/main.js"></script>
 </body>
