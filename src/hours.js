@@ -1,6 +1,6 @@
 // Opening hours in Columbus time, as minutes after midnight. Index 0 is Sunday.
 // If these change, also update the table (text and --from/--to) and the JSON-LD block in index.html.
-const HOURS = [null, [540, 1020], [600, 900], [600, 900], [600, 900], [600, 900], null];
+const HOURS = [null, [600, 900], [600, 900], [600, 900], [600, 900], [600, 900], null];
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 function columbusNow() {
