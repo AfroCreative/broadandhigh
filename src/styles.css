@@ -107,6 +107,16 @@ html:not(.js) #theme,html:not(.js) #request{display:none}
 .menu h3.group{font-size:clamp(1.5rem,2.6vw,2.25rem);margin:clamp(2.5rem,5vw,4rem) 0 .5rem}
 .drinks{margin-top:1.5rem;font-size:1rem}
 
+/* Ways to order, kept separate */
+.order{padding:0 var(--gutter) clamp(4.5rem,11vw,9.5rem)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,2rem);margin-top:clamp(2rem,4vw,3rem)}
+.way{display:flex;flex-direction:column;gap:1rem;padding:clamp(1.5rem,2.6vw,2.25rem);border:1px solid var(--rule);text-decoration:none;transition:border-color .3s var(--ease)}
+.way h3{font-size:clamp(2rem,3vw,2.75rem);line-height:1.1}
+.way p{flex:1;max-width:34ch}
+.go{font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+@media (hover:hover){.way:hover{border-color:currentColor}}
+@media (max-width:52rem){.ways{grid-template-columns:1fr}}
+
 /* Catering */
 .catering{background:var(--room);color:var(--linen);padding:clamp(4.5rem,11vw,9.5rem) var(--gutter);scroll-margin-top:0}
 .opening{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:1.5rem clamp(2rem,7vw,7rem);align-items:end;margin-bottom:clamp(2.5rem,5vw,4rem)}
