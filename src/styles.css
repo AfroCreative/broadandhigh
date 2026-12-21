@@ -144,18 +144,78 @@ address{font:700 clamp(1.5rem,3vw,2.5rem)/1.15 "Anybody",sans-serif;font-stretch
 
 footer{background:var(--foot);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:2rem var(--gutter)}
 
+section{scroll-margin-top:1.25rem}
+.menu{scroll-margin-top:0}
+.bar{display:none}
+
+/* Phones and tablets */
 @media (max-width:52rem){
-  .corner{grid-template:"truck high" clamp(15rem,62vw,26rem) "pitch pitch" auto / minmax(0,1.75fr) minmax(0,1fr)}
-  .pitch{padding:1.75rem 0 2.5rem}
-  .lead{max-width:30ch}
-  .visit{grid-template-columns:1fr}
-  .pin{grid-template:"food" minmax(0,1fr) "card" auto / 1fr;padding:1rem var(--gutter) 1.5rem}
-  .menu .note{font-size:.9375rem}
-  .menu ul{margin:.75rem 0}
-  .dish button{font-size:clamp(2rem,min(10vw,5.6vh),3.5rem)}
-  #menu-title{font-size:1.5rem}
+  body{padding-bottom:calc(4.25rem + env(safe-area-inset-bottom))}
+  .bar{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:1.25fr .8fr 1fr;gap:.5rem;
+    padding:.625rem max(1rem,env(safe-area-inset-left)) calc(.625rem + env(safe-area-inset-bottom));background:var(--foot)}
+  .bar a{display:grid;place-items:center;min-height:3rem;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none}
+  .bar a:first-child{background:var(--turmeric);border-color:var(--turmeric);color:var(--ink)}
+  .bar a:focus-visible{outline-offset:2px;outline-color:#fff}
+  .bar a:active{opacity:.75}
+  .actions,nav .tel{display:none}
+  nav{padding:.375rem 0}
+  #theme{margin-left:auto}
+
+  .corner{grid-template:"intro high" clamp(12.5rem,52vw,24rem) "truck truck" auto / minmax(0,1.6fr) minmax(0,1fr);gap:.75rem 1rem;padding-bottom:1rem}
+  .pitch{grid-area:intro;align-self:end}
+  .and{grid-area:intro;height:26%}
+  .lead{font-size:clamp(1.0625rem,3.4vw,1.625rem);line-height:1.25;text-wrap:pretty}
+  .status{margin-top:.5rem}
+  #truck-cell,.truck{width:min(100%,56svh,34rem);justify-self:center}
+  .visit{grid-template-columns:1fr;padding-block:3.5rem}
+  table{margin-top:1.25rem}
+  address{margin-top:1.25rem}
 }
-@media (max-width:52rem){.and{height:22%}}
 @media (max-width:34rem){.span{padding:0;width:auto}.span i,.span::after{display:none!important}}
-@media (max-width:26rem){nav{justify-content:space-between;gap:.75rem;font-size:1rem}nav .tel{margin:0}nav .tel span{font-size:0}nav .tel span::before{content:"Call";font-size:1rem}.actions .btn{flex:1 1 100%;text-align:center}}
+
+@media (max-width:23rem){
+  .corner{grid-template-rows:14.5rem auto}
+  .lead{font-size:1rem}
+  .status{font-size:1rem;line-height:1.25}
+  .bar{padding-inline:.75rem;gap:.375rem;font-size:1rem}
+}
+
+/* Menu as a row to swipe, with the dish above its name */
+@media (max-width:52rem),(max-height:34rem){
+  .live .pin{--food:clamp(13rem,44svh,26rem);display:block;min-height:calc(100svh - 4.25rem);padding:2.25rem var(--gutter)}
+  .live #menu-title{font-size:clamp(1.5rem,7vw,2.5rem);white-space:nowrap}
+  .live #food-cell{position:absolute;top:4.5rem;left:var(--gutter);right:var(--gutter);height:var(--food)}
+  .live ul{display:flex;margin:0 calc(-1*var(--gutter)) .75rem;padding:0 var(--gutter);overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);scrollbar-width:none;touch-action:pan-x pan-y}
+  .live ul::-webkit-scrollbar{display:none}
+  .live .dish{flex:0 0 min(80%,26rem);padding-top:calc(var(--food) + .75rem);scroll-snap-align:start}
+  .live .dish:last-child{scroll-snap-align:end}
+  .live .dish button{font-size:clamp(2.75rem,14vw,4.5rem);white-space:nowrap;min-height:2.75rem}
+  .live .dish.active button{font-stretch:75%}
+  .live .kinds{grid-template-rows:1fr;visibility:visible;opacity:0;transition:opacity .3s}
+  .live .active .kinds{opacity:1}
+  .menu:not(.live) .pin{grid-template:"card" auto / 1fr}
+}
+
+/* Phones held sideways: no room for the bar, so the buttons go back in the header */
+@media (max-height:34rem) and (orientation:landscape){
+  body{padding-bottom:0}
+  .bar,.lead{display:none}
+  nav{padding:.25rem 0}
+  nav .tel{display:block}
+  #theme{margin-left:0}
+  .broad{height:26svh}
+  .corner{grid-template:"pitch truck high" 48svh / minmax(11.5rem,1fr) minmax(0,1.3fr) minmax(0,.8fr);padding-bottom:.75rem}
+  .pitch{grid-area:pitch;align-self:center;padding:0}
+  .and{grid-area:truck;height:24%}
+  #truck-cell,.truck{width:min(100%,62svh)}
+  .status{margin:0}
+  .actions{display:grid;gap:.5rem;margin-top:.625rem;justify-content:start}
+  .btn{padding:.5rem .9rem;text-align:center}
+  .live .pin{--food:44svh;min-height:0;padding-block:1rem 1.5rem}
+  .live #menu-title{font-size:1.375rem}
+  .live #food-cell{top:2.5rem}
+  .live .dish button{font-size:2.75rem}
+  .menu .note{max-width:none}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shutter,.awning{transition:none}}
